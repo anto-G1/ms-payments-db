@@ -3,6 +3,7 @@ package cl.gamehost.model.entity;
 import jakarta.persistence.*;
 import lombok.*;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 @Entity
@@ -20,8 +21,8 @@ public class Payment {
     @Column(nullable = false)
     private Long serverId;
 
-    @Column(nullable = false)
-    private Integer amount;
+    @Column(nullable = false, precision = 12, scale = 2)
+    private BigDecimal amount;
 
     @Column(nullable = false, length = 30)
     private String paymentMethod;

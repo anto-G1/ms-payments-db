@@ -5,6 +5,7 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import lombok.*;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 @Getter
@@ -20,7 +21,7 @@ public class PaymentDTO {
 
     @NotNull(message = "El monto es obligatorio")
     @Min(value = 1, message = "El monto debe ser mayor a cero")
-    private Integer amount;
+    private BigDecimal amount;
 
     @NotBlank(message = "El método de pago es obligatorio")
     private String paymentMethod;

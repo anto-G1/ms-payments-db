@@ -84,10 +84,20 @@ public class PaymentService {
 
     public PaymentDTO cancel(Long id) {
         Payment payment = paymentRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Pago no encontrado con id: " + id));
+                .orElseThrow(() -> new ResourceNotFoundException(
+                        "Pago no encontrado con id: " + id
+                ));
 
         if ("APPROVED".equalsIgnoreCase(payment.getStatus())) {
-            throw new IllegalArgumentException("No se puede cancelar un pago aprobado");
+            throw new IllegalArgumentException(
+                    "No se puede cancelar un pago aprobado"
+            );
+        }
+
+        if ("CANCELLED".equalsIgnoreCase(payment.getStatus())) {
+            throw new IllegalArgumentException(
+                    "El pago ya se encuentra cancelado"
+            );
         }
 
         payment.setStatus("CANCELLED");
